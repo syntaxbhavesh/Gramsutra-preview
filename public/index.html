@@ -98,15 +98,29 @@ input[type=range]{accent-color:#16a34a;padding:0}
 .perr{color:var(--red);font-weight:600;min-height:24px;margin:6px 0}
 .pri{font:inherit;font-weight:800;font-size:18px;min-height:50px;width:100%;border:0;border-radius:25px;background:var(--green);color:var(--on-green);cursor:pointer}
 .plink{background:none;border:0;font:inherit;color:var(--gd);font-weight:700;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 10px}
-#splash{position:fixed;inset:0;z-index:50;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:opacity .5s}
-#splash.off{opacity:0;pointer-events:none}
-.logo{width:96px;height:96px;border-radius:28px;background:var(--green);display:grid;place-items:center;font-size:52px}
-#splash h1{margin:0;font-size:32px;font-weight:800}
-#splash p{margin:0;color:var(--mute)}
-.bar{width:180px;height:8px;border-radius:8px;background:var(--tint);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--green);animation:fill 1.7s ease-out forwards}
+/* Farmer-first loading experience */
+#splash{
+ position:fixed;inset:0;z-index:99999;isolation:isolate;overflow:hidden;
+ background:
+  radial-gradient(ellipse at 50% 28%,rgba(255,255,255,.98) 0%,rgba(245,252,239,.96) 42%,rgba(225,244,218,.98) 100%);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:clamp(12px,2.2vh,22px);padding:28px 22px calc(32px + env(safe-area-inset-bottom,0px));
+ text-align:center;transition:opacity .55s ease,visibility .55s ease;
+}
+#splash:before,#splash:after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%}
+#splash:before{width:min(92vw,520px);height:min(92vw,520px);top:-34vw;right:-30vw;border:1px solid rgba(21,128,61,.13);box-shadow:0 0 0 28px rgba(21,128,61,.035),0 0 0 58px rgba(21,128,61,.025)}
+#splash:after{width:min(100vw,560px);height:min(100vw,560px);bottom:-45vw;left:-36vw;border:1px solid rgba(21,128,61,.12);box-shadow:0 0 0 26px rgba(21,128,61,.035),0 0 0 54px rgba(21,128,61,.025)}
+#splash.off{opacity:0;visibility:hidden;pointer-events:none}
+#splash .logo{width:clamp(132px,36vw,176px)!important;height:auto!important;aspect-ratio:1;object-fit:contain;border-radius:30px!important;background:transparent;filter:drop-shadow(0 12px 18px rgba(22,101,52,.14));animation:splashFloat 3.2s ease-in-out infinite}
+#splash h1{margin:2px 0 0;font-family:'Baloo 2','Mukta',system-ui,sans-serif;font-size:clamp(30px,8vw,42px);line-height:1.05;font-weight:800;letter-spacing:-.7px;color:#14532d}
+#splash p{margin:0;color:#42634a;font-size:clamp(15px,4vw,18px);font-weight:600;line-height:1.4;max-width:290px}
+#splash .splash-status{display:block;margin-top:4px;color:#52765a;font-size:13px;font-weight:600;letter-spacing:.15px}
+#splash .bar{width:min(72vw,260px);height:10px;margin-top:4px;border-radius:999px;background:#d7ead4;overflow:hidden;box-shadow:inset 0 1px 2px rgba(20,83,45,.08)}
+#splash .bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#159447,#38b96a,#8acb55);box-shadow:0 0 12px rgba(34,160,83,.22);animation:fill 1.7s cubic-bezier(.22,.75,.25,1) forwards}
 @keyframes fill{to{width:100%}}
-@media (prefers-reduced-motion:reduce){.bar i{animation:none;width:100%}#splash{transition:none}}
+@keyframes splashFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(max-height:620px){#splash{gap:9px;padding-top:18px;padding-bottom:18px}#splash .logo{width:112px!important}}
+@media(prefers-reduced-motion:reduce){#splash .logo{animation:none}#splash .bar i{animation:none;width:100%}#splash{transition:none}}
 .msgs{max-height:45vh;overflow-y:auto;margin-bottom:6px}
 .msg{padding:10px 12px;border-radius:14px;margin:8px 0;max-width:90%;white-space:pre-wrap}
 .msg.me{background:var(--green);color:var(--on-green);margin-left:auto;font-weight:600}
@@ -418,7 +432,7 @@ html[data-theme=light] #home .greet h2,html[data-theme=light] #home .greet p{col
  <div id="pv2" hidden><h2>Your profile</h2><div id="pinfo"></div>
   <button class="pri" id="pedit">Edit profile</button><div style="text-align:center"><button class="plink" id="pout">Log out</button><button class="plink" id="pclose">Close</button></div></div>
 </div></div>
-<div id="splash" role="status" aria-label="Loading GramSutra AI"><img class="logo" src="/icon-192.png" alt="" style="background:none;width:96px;height:96px;border-radius:24px"><h1>GramSutra AI</h1><p>Your village, your farm, one plan</p><div class="bar"><i></i></div></div>
+<div id="splash" role="status" aria-label="Loading GramSutra AI"><img class="logo" src="/icon-192.png" alt="GramSutra farmer logo"><h1>GramSutra AI</h1><p>Your village, your farm, one plan</p><span class="splash-status">Growing a smarter tomorrow for your farm…</span><div class="bar" aria-hidden="true"><i></i></div></div>
 <button id="gsVoiceButton" type="button" aria-label="Start voice command" aria-pressed="false" title="Tap to speak a command">🎤</button>
 <div id="gsVoiceStatus" role="status" aria-live="polite"></div><div class="voice-settings"><button type="button" class="btn" id="gsVoiceSettingsToggle">Voice settings</button><label for="gsVoiceLang">Voice language</label><select id="gsVoiceLang"></select><label for="gsVoiceChoice">AI voice</label><select id="gsVoiceChoice"></select><button type="button" class="btn" id="gsVoicePreview">Preview voice</button></div>
 <nav role="tablist" id="nav"></nav>
