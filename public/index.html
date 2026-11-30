@@ -258,6 +258,90 @@ html[data-theme="light"] #nav button,html[data-theme="light"] button:not(.pri){c
 @media(max-width:720px){.theme-toggle{padding:7px 9px;font-size:12px}}
 
 </style>
+<style id="gs-farmer-pragati-v3">
+
+/* Farmer-first profile and Pragati AI refinement */
+#modal[hidden]{display:none!important}
+#modal{padding:clamp(10px,3vw,24px);align-items:center;justify-content:center}
+#modal .mbox{width:min(100%,520px);max-height:min(90dvh,850px);overflow:auto;padding:clamp(18px,3vw,26px);background:var(--gs-panel)!important;color:var(--gs-text)!important;border:1px solid var(--gs-border)!important;border-radius:22px;box-shadow:0 24px 80px rgba(0,0,0,.24)}
+#lv h2,#pv2 h2{font-size:clamp(22px,4vw,28px);line-height:1.2;color:var(--gs-text)!important;margin:0 0 8px}
+#lv>.note{font-size:15px;line-height:1.5;margin:0 0 18px;color:var(--gs-muted)!important}
+#lv label{display:flex;align-items:center;gap:8px;margin:14px 0 6px;color:var(--gs-text)!important;font-size:15px;font-weight:800}
+#lv input,#lv select{width:100%;min-height:50px;padding:10px 13px;border:1.5px solid var(--gs-control-border)!important;border-radius:13px!important;background:var(--gs-control)!important;color:var(--gs-text)!important;font:inherit;font-size:16px}
+#lv input::placeholder{color:var(--gs-muted)!important;opacity:.8}
+#lv input:focus-visible,#lv select:focus-visible{outline:3px solid color-mix(in srgb,var(--gs-accent) 30%,transparent)!important;border-color:var(--gs-accent)!important}
+.required-mark,.optional-mark{font-size:11px;font-weight:700;padding:3px 7px;border-radius:20px;background:var(--gs-accent-soft);color:var(--gs-accent)}
+.optional-mark{background:var(--gs-panel-soft);color:var(--gs-muted)}
+.profile-progress{display:flex;align-items:center;gap:9px;padding:10px 12px;background:var(--gs-accent-soft);border-radius:12px;color:var(--gs-text);font-size:13px;margin:14px 0}
+.profile-progress span{width:9px;height:9px;border-radius:50%;background:var(--gs-accent)}
+.profile-progress small{margin-left:auto;color:var(--gs-muted)}
+.field-help{display:block;margin:5px 1px 0;color:var(--gs-muted)!important;font-size:12px;line-height:1.4}
+#lv .profile-extra{margin:17px 0 10px;padding:0;border:1px solid var(--gs-border);border-radius:14px;background:var(--gs-panel-soft)!important;overflow:hidden}
+#lv .profile-extra summary{padding:14px;font-weight:800;color:var(--gs-text);cursor:pointer;min-height:48px}
+#lv .profile-extra>p,#lv .profile-extra>label,#lv .profile-extra>input,#lv .profile-extra>select{margin-left:13px;margin-right:13px;width:calc(100% - 26px)}
+#lv .profile-extra>p{margin-top:0}
+#lv .profile-extra>select:last-child,#lv .profile-extra>input:last-child{margin-bottom:14px}
+.privacy-note{font-size:12px;line-height:1.45;color:var(--gs-muted);background:var(--gs-panel-soft);border:1px solid var(--gs-border);border-radius:12px;padding:10px 12px;margin:14px 0}
+#psave{min-height:52px;border-radius:14px!important;background:var(--gs-accent)!important;color:#fff!important;font-size:17px;box-shadow:0 5px 14px rgba(10,120,65,.16)}
+.guest-action{text-align:center;margin-top:5px}
+#pguest{color:var(--gs-accent)!important;text-decoration:none;min-height:44px}
+#perr{min-height:0;margin:7px 0;color:#c43b35!important}
+#pv2 #pinfo{line-height:1.55;color:var(--gs-text)}
+#pv2 #pinfo p{margin:7px 0}
+html[data-theme="dark"] .privacy-note{background:#172b28}
+html[data-theme="dark"] .profile-progress{background:#173b2c}
+.pragati-card{max-width:980px;margin-inline:auto}
+.pragati-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pragati-heading h2{margin:0}
+.pragati-heading .note{margin:4px 0 0}
+.pragati-status{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:30px;background:var(--gs-accent-soft);color:var(--gs-accent);font-size:12px;font-weight:800;white-space:nowrap}
+.pragati-status i{width:8px;height:8px;border-radius:50%;background:#20a45a}
+.pragati-intro{margin:16px 0 12px;color:var(--gs-muted);line-height:1.55}
+.pragati-prompts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 15px}
+.pragati-prompts button{min-height:40px;padding:8px 12px;border-radius:22px;border:1px solid var(--gs-border);background:var(--gs-panel-soft);color:var(--gs-text);font:inherit;font-size:13px;font-weight:700}
+.pragati-prompts button:active{transform:scale(.98)}
+.pragati-trust{display:flex;flex-direction:column;gap:3px;padding:11px 13px;margin:12px 0;background:var(--gs-accent-soft);border:1px solid var(--gs-border);border-radius:13px;color:var(--gs-text);font-size:13px;line-height:1.45}
+.pragati-trust b{color:var(--gs-accent)}
+.chat-tools{margin:10px 0}
+.chat-tools summary{cursor:pointer;display:inline-flex;align-items:center;min-height:38px;color:var(--gs-muted);font-size:13px;font-weight:700}
+.chat-tools-actions{display:flex;gap:8px;flex-wrap:wrap;padding:8px 0}
+.chat-tools-actions button{min-height:38px;padding:7px 10px;font-size:13px}
+#msgs{max-height:min(48vh,520px)!important;min-height:160px;padding:12px!important;border:1px solid var(--gs-border);border-radius:15px;background:var(--gs-panel-soft)!important;scroll-behavior:smooth}
+#msgs .msg{white-space:pre-wrap!important;overflow-wrap:anywhere;word-break:normal;max-width:min(90%,760px)!important}
+#msgs .msg.bot{background:var(--gs-panel)!important;color:var(--gs-text)!important;border:1px solid var(--gs-border)!important}
+#msgs .msg.me{background:var(--gs-accent-soft)!important;color:var(--gs-text)!important;border:1px solid color-mix(in srgb,var(--gs-accent) 35%,var(--gs-border))!important}
+#msgs .msg.tool{background:var(--gs-panel-soft)!important;color:var(--gs-muted)!important;border:1px dashed var(--gs-border)!important}
+#ask .ask{display:grid!important;grid-template-columns:minmax(0,1fr) 50px auto;gap:8px!important;align-items:stretch;margin-top:12px}
+#ask .ask input{width:100%;min-width:0;min-height:50px;border-radius:13px!important;padding:10px 13px}
+#ask .ask button{min-width:50px;min-height:50px;border-radius:13px!important}
+#ask #go{padding:0 20px;background:var(--gs-accent)!important;color:#fff!important;font-weight:800}
+#ask #mic{background:var(--gs-panel-soft)!important;color:var(--gs-accent)!important;border:1px solid var(--gs-border)!important}
+#ask #go:disabled,#ask #mic:disabled{opacity:.55;cursor:wait}
+.pragati-footnote{font-size:11px;color:var(--gs-muted);margin:9px 2px 0}
+@media(max-width:600px){
+ #modal{padding:10px}
+ #modal .mbox{max-height:88dvh;padding:17px;border-radius:18px}
+ #lv label{margin-top:12px}
+ #lv input,#lv select{min-height:48px}
+ #lv .profile-extra{margin-top:13px}
+ .pragati-card{padding:14px!important}
+ .pragati-heading{align-items:flex-start}
+ .pragati-status{font-size:11px;padding:6px 9px}
+ .pragati-prompts{gap:6px}
+ .pragati-prompts button{font-size:12px;padding:7px 10px;min-height:38px}
+ #msgs{min-height:140px;max-height:42vh!important;padding:9px!important}
+ #msgs .msg{max-width:96%!important;font-size:15px!important}
+ #ask .ask{grid-template-columns:minmax(0,1fr) 46px 72px;gap:6px!important}
+ #ask .ask input,#ask .ask button{min-height:48px!important}
+ #ask #go{padding:0 10px}
+ .chat-tools-actions{display:grid;grid-template-columns:1fr}
+}
+@media(min-width:900px){
+ #ask .card{padding:24px!important}
+ #msgs{min-height:240px}
+}
+
+</style>
 
 <style>
 textarea{font:inherit;width:100%;padding:9px 10px;border:2px solid var(--line);border-radius:8px;resize:vertical;background:#fff;color:var(--ink)}
@@ -636,21 +720,24 @@ html[data-theme="dark"] #themeToggle,html[data-theme="dark"] .theme-toggle{backg
 </head>
 <body>
 <div class="mbg" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mbox">
- <div id="lv"><h2 id="mt">Welcome to GramSutra</h2><p class="note">Create your profile so Pragati AI can help you by name. Demo login: no password yet, saved only on this phone.</p>
-  <label for="pn">Your name</label><input id="pn" autocomplete="name">
-  <label for="pm">Mobile number</label><input id="pm" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10 digits">
-  <label for="pv">Village</label><input id="pv" value="Rampur">
+ <div id="lv"><h2 id="mt">Set up your farmer profile</h2><p class="note">A few details help GramSutra show local, useful guidance. You can change them any time.</p>
+  <div class="profile-progress" aria-label="Basic profile details"><span></span><b>Basic details</b><small>About 1 minute</small></div>
+  <label for="pn">Your name <span class="required-mark">Required</span></label><input id="pn" autocomplete="name" placeholder="Enter your name" required maxlength="60">
+  <label for="pm">Mobile number <span class="optional-mark">Optional</span></label><input id="pm" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit number (not verified)">
+  <small class="field-help">Only used to keep your profile details together on this device. No OTP is sent.</small>
+  <label for="pv">Village or district <span class="optional-mark">Optional</span></label><input id="pv" autocomplete="address-level2" placeholder="e.g. Rampur, Sitapur">
   <label for="pr">I am a</label><select id="pr"><option>Farmer</option><option>Cooperative member</option><option>Rural entrepreneur</option><option>Agriculture expert</option></select>
-  <label for="pl">Language</label><select id="pl"><option>English</option><option>Hindi</option><option>Bengali</option><option>Telugu</option><option>Marathi</option><option>Tamil</option><option>Gujarati</option><option>Kannada</option><option>Malayalam</option><option>Punjabi</option><option>Odia</option><option>Assamese</option><option>Urdu</option></select>
-  <div class="profile-extra"><h3>🌱 Farm profile (optional)</h3><p class="note">These details help Pragati personalize voice and text advice. You can skip them or edit later.</p>
+  <label for="pl">Preferred language</label><select id="pl"><option>Hindi</option><option>English</option><option>Bengali</option><option>Telugu</option><option>Marathi</option><option>Tamil</option><option>Gujarati</option><option>Kannada</option><option>Malayalam</option><option>Punjabi</option><option>Odia</option><option>Assamese</option><option>Urdu</option></select>
+  <details class="profile-extra"><summary>🌱 Add farm details (optional)</summary><p class="note">Skip these now if you are unsure. You can add them later for more relevant suggestions.</p>
    <label for="pCrop">Main crop</label><input id="pCrop" placeholder="e.g. wheat, rice, tomato">
    <label for="pSize">Farm area (acres)</label><input id="pSize" type="number" min="0" step="0.1" placeholder="e.g. 2.5">
    <label for="pSoil">Soil type</label><select id="pSoil"><option value="">Not sure / skip</option><option>Clay</option><option>Loamy</option><option>Sandy</option><option>Silty</option><option>Black soil</option><option>Red soil</option><option>Alluvial</option><option>Other</option></select>
    <label for="pIrrigation">Irrigation method</label><select id="pIrrigation"><option value="">Not sure / skip</option><option>Rain-fed</option><option>Canal</option><option>Tube well / borewell</option><option>Drip</option><option>Sprinkler</option><option>Mixed</option></select>
    <label for="pGoal">Main farming priority</label><select id="pGoal"><option value="">Choose (optional)</option><option>Increase yield</option><option>Reduce costs</option><option>Improve soil health</option><option>Water management</option><option>Pest and disease prevention</option><option>Find better market prices</option><option>Organic / natural farming</option></select>
-  </div>
-  <p class="perr" id="perr" role="alert"></p>
-  <button class="pri" id="psave">Login</button><div style="text-align:center"><button class="plink" id="pguest">Continue as guest</button></div></div>
+  </details>
+  <p class="privacy-note">🔒 Your profile is saved in this browser on this device. This is a local profile, not a verified account or secure sign-in.</p>
+  <p class="perr" id="perr" role="alert" aria-live="polite"></p>
+  <button class="pri" id="psave" type="button">Save my profile</button><div class="guest-action"><button class="plink" id="pguest" type="button">Continue without a profile</button></div></div>
  <div id="pv2" hidden><h2>Your profile</h2><div id="pinfo"></div>
   <button class="pri" id="pedit">Edit profile</button><div style="text-align:center"><button class="plink" id="pout">Log out</button><button class="plink" id="pclose">Close</button></div></div>
 </div></div>
@@ -770,11 +857,18 @@ html[data-theme="dark"] #themeToggle,html[data-theme="dark"] .theme-toggle{backg
  <p class="note">Simulation for learning. It is not real robot hardware.</p></div></section>
 
 <section id="ask">
- <div class="card"><h2>🤖 Ask Pragati AI</h2>
- <p><b>Pragati AI: Your Farming Companion</b></p>
- <p class="note">Ask in English or Hindi, or tap 🎤 and speak. I can check your farm, compare buyers, open screens and change the app for you. I give guidance only.</p>
- <div style="display:flex;gap:8px;margin:6px 0"><button class="btn" id="chatHistory">🕘 Restore chat</button><button class="btn" id="regen">↻ Regenerate</button><button class="btn" id="clearChat">🗑 Clear</button></div><div id="msgs" class="msgs" aria-live="polite"></div>
- <div class="ask"><input id="q" placeholder="Type your question" aria-label="Your question"><button id="mic" class="back" style="margin:0" aria-label="Speak your question">🎤</button><button id="go">Send</button></div></div>
+ <div class="card pragati-card"><div class="pragati-heading"><div><h2>🤖 Ask Pragati AI</h2><p class="note">Your farming helper · English and Hindi</p></div><span class="pragati-status"><i></i> Ready to help</span></div>
+ <p class="pragati-intro">Ask about crops, weather, soil, irrigation or market planning. Type your question or use the microphone.</p>
+ <div class="pragati-prompts" aria-label="Suggested questions">
+  <button type="button" data-pragati-question="My crop leaves are turning yellow. What should I check first?">🌿 Yellow leaves</button>
+  <button type="button" data-pragati-question="How can I check the local weather for my farm?">🌦️ Weather</button>
+  <button type="button" data-pragati-question="What details should I compare before choosing a buyer?">🧺 Selling crops</button>
+ </div>
+ <div class="pragati-trust"><b>Advice you can check</b><span>Pragati may make mistakes. Confirm important crop-treatment or money decisions with your local Krishi Vigyan Kendra (KVK) or agriculture officer. It will not claim a photo or symptom is a confirmed diagnosis.</span></div>
+ <details class="chat-tools"><summary>Chat options</summary><div class="chat-tools-actions"><button class="btn" id="chatHistory" type="button">Restore saved chat</button><button class="btn" id="regen" type="button">Try last answer again</button><button class="btn" id="clearChat" type="button">Clear conversation</button></div></details>
+ <div id="msgs" class="msgs" aria-live="polite" aria-relevant="additions text"></div>
+ <div class="ask"><input id="q" placeholder="Ask Pragati in your language…" aria-label="Ask Pragati AI" autocomplete="off"><button id="mic" class="back" type="button" aria-label="Speak your question" title="Speak your question">🎤</button><button id="go" type="button">Send</button></div>
+ <p class="pragati-footnote">Do not share OTPs, passwords or private financial details in chat.</p></div>
 </section>
 
 <section id="community">
@@ -988,12 +1082,13 @@ const SYS=PERSONA+' You are also a capable general-purpose AI assistant, not a n
 const chat=[];let curOut=null;
 const CHAT_KEY='gram sutra_pragati_chat_v2';
 function persistChat(){try{localStorage.setItem(CHAT_KEY,JSON.stringify(chat.slice(-60)))}catch(e){}}
-function restoreChat(){try{const saved=JSON.parse(localStorage.getItem(CHAT_KEY)||'[]');if(Array.isArray(saved)&&saved.length){chat.splice(0,chat.length,...saved);$('msgs').innerHTML='';saved.forEach(m=>addMsg(m.role==='user'?'me':'bot',String(m.content||'')));return true}}catch(e){}return false}
+function cleanAIText(value){return String(value??'').replace(/\\r\\n/g,'\n').replace(/\\n/g,'\n').replace(/\\r/g,'\n').replace(/\r\n?/g,'\n').replace(/[\t ]+\n/g,'\n').trim()}
+function restoreChat(){try{const saved=JSON.parse(localStorage.getItem(CHAT_KEY)||'[]');if(Array.isArray(saved)&&saved.length){chat.splice(0,chat.length,...saved.map(m=>({...m,content:cleanAIText(m.content)})));$('msgs').innerHTML='';saved.forEach(m=>addMsg(m.role==='user'?'me':'bot',cleanAIText(m.content||'')));return true}}catch(e){}return false}
 $('chatHistory')?.addEventListener('click',()=>{if(!restoreChat())addMsg('bot','No saved conversation found on this device.')});
 $('clearChat')?.addEventListener('click',()=>{chat.splice(0);localStorage.removeItem(CHAT_KEY);$('msgs').innerHTML='';addMsg('bot','Chat cleared. Ask me anything!')});
 $('regen')?.addEventListener('click',()=>{if(chat.length<2||chat[chat.length-1].role!=='assistant'){addMsg('bot','Send a question first, then regenerate the reply.');return}chat.pop();const last=chat.pop();persistChat();send(last.content)});
 
-function addMsg(c,t,before){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;before?$('msgs').insertBefore(d,before):$('msgs').appendChild(d);d.scrollIntoView({block:'nearest'});return d}
+function addMsg(c,t,before){const d=document.createElement('div');d.className='msg '+c;d.textContent=cleanAIText(t);d.setAttribute('dir','auto');before?$('msgs').insertBefore(d,before):$('msgs').appendChild(d);d.scrollIntoView({block:'nearest'});return d}
 const note=t=>addMsg('tool','🔧 '+t,curOut);
 function situ(){const feed=$('feed').value=='1';return{farmer:{name:PROF.name||null,village:PROF.village||null,role:PROF.role||null,language:PROF.lang||null},forecast_feed:feed?'connected':'disconnected',rain_risk_percent:feed?+$('rain').value:null,crop_stage:$('stage').value,quantity_kg:+$('qty').value,buyers:buyers.map(b=>({name:b.n,price_per_kg:b.p,transport:b.t,handling:b.h,net_return:net(b)})),best_buyer:best().n,action_plan:(window.PLAN||[]).map(t=>({priority:t[0],task:t[1],reason:t[2]}))}}
 const CAUSES={old:'nutrient shortage (often nitrogen)',wet:'waterlogging or root rot',bug:'pests such as mites or whitefly',spot:'a fungal leaf disease such as early blight',dry:'water stress'};
@@ -1038,7 +1133,7 @@ async function send(txt){
    for(const u of uses){const tl=tools.find(x=>x.name==u.name);let out;try{out=await tl.execute(u.input)}catch(e){out={error:String(e)}}results.push({type:'tool_result',tool_use_id:u.id,content:JSON.stringify(out)})}
    msgs.push({role:'user',content:results});
   }
-  curOut.textContent=text||'…';chat.push({role:'assistant',content:text});persistChat();
+  curOut.textContent=cleanAIText(text)||'I could not form a reply. Please try asking in a different way.';chat.push({role:'assistant',content:cleanAIText(text)});persistChat();
  }catch(e){
   const why=String(e&&e.message||e||'Unknown error');
   if (e instanceof TypeError && /fetch|network|load failed/i.test(why)) {
@@ -1051,9 +1146,11 @@ async function send(txt){
  }
  $('go').disabled=false;curOut=null}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SR){$('mic').onclick=()=>{try{const r=new SR();r.lang='hi-IN';r.onresult=e=>{$('q').value=e.results[0][0].transcript;send()};r.onerror=()=>addMsg('bot','I couldn’t hear you. Please type your question.');r.start()}catch(e){addMsg('bot','Voice is not available here. Please type your question.')}}}else $('mic').style.display='none';
+if(SR){$('mic').onclick=()=>{try{const r=new SR();r.lang=({Hindi:'hi-IN',English:'en-IN',Bengali:'bn-IN',Telugu:'te-IN',Marathi:'mr-IN',Tamil:'ta-IN',Gujarati:'gu-IN',Kannada:'kn-IN',Malayalam:'ml-IN',Punjabi:'pa-IN',Odia:'or-IN',Assamese:'as-IN',Urdu:'ur-IN'}[PROF.lang]||'hi-IN');r.onresult=e=>{$('q').value=e.results[0][0].transcript;$('q').focus()};r.onerror=()=>addMsg('bot','I couldn’t hear you. Please type your question.');r.start()}catch(e){addMsg('bot','Voice is not available here. Please type your question.')}}}else $('mic').style.display='none';
 $('go').onclick=()=>send();
-$('q').onkeydown=e=>{if(e.key=='Enter')send()};
+$('q').onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey){e.preventDefault();send()}};
+document.querySelectorAll('[data-pragati-question]').forEach(b=>b.addEventListener('click',()=>{const question=b.dataset.pragatiQuestion||'';$('q').value=question;send(question)}));
+$('clearChat')?.addEventListener('click',()=>{if(!window.confirm('Clear this conversation from this device?'))return;chat.splice(0);try{localStorage.removeItem(CHAT_KEY)}catch(e){}$('msgs').innerHTML='';addMsg('bot','Your conversation has been cleared from this device. What would you like help with?')});
 if(!restoreChat())addMsg('bot','Namaste! I am Pragati AI, your general and farming assistant. Ask me anything, and I can search the web when web search is configured. You can also speak with the 🎤 button.');
 window.addEventListener('load',()=>setTimeout(()=>{$('splash').classList.add('off');setTimeout(()=>$('splash').remove(),600);setTimeout(()=>{if(!PROF.name)showLogin()},700)},1700));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1062,10 +1159,10 @@ const PIC='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="c
 function renderTop(){const b=$('pbtn');if(PROF.name){b.innerHTML='<b>'+esc(PROF.name.trim().charAt(0).toUpperCase())+'</b>';b.setAttribute('aria-label','Profile: '+PROF.name)}else{b.innerHTML=PIC;b.setAttribute('aria-label','Log in')}}
 function openM(v){$('modal').hidden=false;$('lv').hidden=v!='login';$('pv2').hidden=v!='prof'}
 const closeM=()=>{$('modal').hidden=true};
-function showLogin(){$('pn').value=PROF.name||'';$('pm').value=PROF.phone||'';$('pv').value=PROF.village||'Rampur';$('pr').value=PROF.role||'Farmer';$('pl').value=PROF.lang||'English';$('pCrop').value=PROF.crop||'';$('pSize').value=PROF.farmArea||'';$('pSoil').value=PROF.soil||'';$('pIrrigation').value=PROF.irrigation||'';$('pGoal').value=PROF.goal||'';$('perr').textContent='';$('mt').textContent=PROF.name?'Edit your profile':'Welcome to GramSutra';$('psave').textContent=PROF.name?'Save':'Login';openM('login');setTimeout(()=>$('pn').focus(),50)}
-function showProfile(){$('pinfo').innerHTML=`<p><b>${esc(PROF.name)}</b></p><p>${esc(PROF.role)}, ${esc(PROF.village)}</p><p>Mobile: ${esc(PROF.phone)}</p><p>Language: ${esc(PROF.lang)}</p><p>Crop: ${esc(PROF.crop||'Not set')}</p><p>Farm area: ${esc(PROF.farmArea||'Not set')} acres</p><p>Soil: ${esc(PROF.soil||'Not set')}</p><p>Irrigation: ${esc(PROF.irrigation||'Not set')}</p><p>Priority: ${esc(PROF.goal||'Not set')}</p>`;openM('prof')}
+function showLogin(){$('pn').value=PROF.name||'';$('pm').value=PROF.phone||'';$('pv').value=PROF.village||'';$('pr').value=PROF.role||'Farmer';$('pl').value=PROF.lang||'Hindi';$('pCrop').value=PROF.crop||'';$('pSize').value=PROF.farmArea||'';$('pSoil').value=PROF.soil||'';$('pIrrigation').value=PROF.irrigation||'';$('pGoal').value=PROF.goal||'';$('perr').textContent='';$('mt').textContent=PROF.name?'Edit your profile':'Set up your farmer profile';$('psave').textContent=PROF.name?'Save changes':'Save my profile';$('lv .profile-extra')?.removeAttribute('open');openM('login');setTimeout(()=>$('pn').focus(),80)}
+function showProfile(){$('pinfo').innerHTML=`<p><b>${esc(PROF.name)}</b></p><p>${esc(PROF.role||'Farmer')}${PROF.village?', '+esc(PROF.village):''}</p>${PROF.phone?'<p>Mobile: '+esc(PROF.phone)+'</p>':''}<p>Language: ${esc(PROF.lang||'Hindi')}</p><p>Crop: ${esc(PROF.crop||'Not set')}</p><p>Farm area: ${esc(PROF.farmArea||'Not set')} acres</p><p>Soil: ${esc(PROF.soil||'Not set')}</p><p>Irrigation: ${esc(PROF.irrigation||'Not set')}</p><p>Priority: ${esc(PROF.goal||'Not set')}</p><p class="field-help">This is a local device profile, not a verified account.</p>`;openM('prof')}
 function saveProf(){try{localStorage.setItem('gs_profile',JSON.stringify(PROF))}catch(e){}}
-$('psave').onclick=()=>{const n=$('pn').value.trim(),m=$('pm').value.trim();if(!n){$('perr').textContent='Please enter your name.';return}if(!/^[6-9]\d{9}$/.test(m)){$('perr').textContent='Enter a 10-digit mobile number.';return}PROF={name:n,phone:m,village:$('pv').value.trim()||'Rampur',role:$('pr').value,lang:$('pl').value,crop:$('pCrop').value.trim(),farmArea:$('pSize').value.trim(),soil:$('pSoil').value,irrigation:$('pIrrigation').value,goal:$('pGoal').value};saveProf();renderTop();render();closeM()};
+$('psave').onclick=()=>{const n=$('pn').value.trim(),m=$('pm').value.replace(/\D/g,'');if(!n){$('perr').textContent='Please enter your name to continue.';$('pn').focus();return}if(m&&!/^[6-9]\d{9}$/.test(m)){$('perr').textContent='If you add a mobile number, enter all 10 digits. You can also leave it blank.';$('pm').focus();return}PROF={name:n,phone:m,village:$('pv').value.trim(),role:$('pr').value,lang:$('pl').value,crop:$('pCrop').value.trim(),farmArea:$('pSize').value.trim(),soil:$('pSoil').value,irrigation:$('pIrrigation').value,goal:$('pGoal').value};saveProf();try{localStorage.setItem('gs_language',PROF.lang)}catch(e){}renderTop();render();closeM()};
 $('pguest').onclick=closeM;$('pclose').onclick=closeM;$('pedit').onclick=showLogin;
 $('pout').onclick=()=>{PROF={};try{localStorage.removeItem('gs_profile')}catch(e){}renderTop();render();closeM()};
 $('pbtn').onclick=()=>PROF.name?showProfile():showLogin();
