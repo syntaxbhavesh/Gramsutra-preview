@@ -243,6 +243,67 @@ html[data-theme="light"] .modal,html[data-theme="light"] .mbox,html[data-theme="
 html[data-theme="light"] #nav button,html[data-theme="light"] button:not(.pri){color:inherit}
 @media(max-width:720px){.theme-toggle{padding:7px 9px;font-size:12px}}
 
+
+/* Pragati AI — farmer-first readability and touch comfort */
+:root{
+  --pragati-paper:#fffdf5;
+  --pragati-leaf:#167a45;
+  --pragati-leaf-dark:#105c35;
+  --pragati-soft:#eaf6e9;
+  --pragati-border:#c9dfc7;
+  --pragati-text:#20372a;
+}
+#ask{--card:var(--pragati-paper);--ink:var(--pragati-text);--mute:#526a58}
+main:has(#ask.on){max-width:1040px}
+#ask .card{
+  padding:clamp(20px,3vw,32px)!important;
+  border:2px solid var(--pragati-border)!important;
+  border-radius:24px!important;
+  background:var(--pragati-paper)!important;
+  box-shadow:0 8px 28px rgba(39,86,49,.08);
+}
+#ask h2{font-size:clamp(25px,2.8vw,34px);line-height:1.25;margin-bottom:12px;color:var(--pragati-leaf-dark)}
+#ask .card>p:first-of-type{font-size:20px;line-height:1.55;margin:8px 0}
+#ask .note{font-size:17px;line-height:1.65;color:#536a58}
+#ask #chatHistory,#ask #regen,#ask #clearChat{
+  min-height:52px;padding:12px 16px;border-radius:14px;font-size:16px;font-weight:700;
+  border:1px solid var(--pragati-border);background:#fff;color:var(--pragati-leaf-dark);
+}
+#ask .msgs{
+  min-height:clamp(260px,42vh,460px);max-height:58vh;overflow:auto;
+  padding:18px;background:#f2f8ef;border:1px solid var(--pragati-border);
+  border-radius:20px;font-size:18px;line-height:1.7;scroll-behavior:smooth;
+}
+#ask .msgs>*{max-width:100%;overflow-wrap:anywhere}
+#ask .ask{display:grid;grid-template-columns:minmax(0,1fr) 58px auto;gap:10px;margin:16px 0 8px;align-items:stretch}
+#ask #q{
+  min-width:0;min-height:64px;padding:14px 18px;border:2px solid #b8d4b7;
+  border-radius:16px;background:#fff;font-size:19px;line-height:1.4;color:#20372a;
+}
+#ask #q::placeholder{color:#687d6a;opacity:1}
+#ask #mic,#ask #go{
+  min-width:58px;min-height:64px;margin:0!important;border-radius:16px;
+  font-size:19px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;
+}
+#ask #go{padding:12px 24px;background:var(--pragati-leaf);color:#fff;border:2px solid var(--pragati-leaf)}
+#ask #mic{background:#fff;border:2px solid var(--pragati-border);color:var(--pragati-leaf-dark)}
+#ask button:focus-visible,#ask input:focus-visible{outline:3px solid #e2a72e;outline-offset:3px}
+#ask button{transition:transform .12s ease,background-color .12s ease}
+#ask button:active{transform:scale(.98)}
+@media(max-width:640px){
+  main:has(#ask.on){padding:10px 10px 100px}
+  #ask .card{padding:16px!important;border-radius:18px!important}
+  #ask .card>div:first-of-type{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}
+  #ask #clearChat{grid-column:1/-1}
+  #ask .msgs{min-height:38vh;max-height:52vh;padding:12px;font-size:17px}
+  #ask .ask{grid-template-columns:minmax(0,1fr) 52px;gap:8px}
+  #ask #q{grid-column:1/-1;min-height:60px;font-size:18px}
+  #ask #mic,#ask #go{min-height:56px}
+  #ask #go{grid-column:1/-1}
+  #ask .note{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){#ask button{transition:none}#ask .msgs{scroll-behavior:auto}}
+
 </style>
 
 <style>
